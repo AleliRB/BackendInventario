@@ -1,0 +1,6 @@
+@Factory.Back_HostAddress = http://localhost:5295
+
+GET {{Factory.Back_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
