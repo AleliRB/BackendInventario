@@ -24,4 +24,12 @@
 		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <EditorConfigFiles Remove="C:\Users\Alejandra\source\repos\Factory.Back\Factory.Back\Repositories\.editorconfig" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="C:\Users\Alejandra\source\repos\Factory.Back\Factory.Back\Repositories\.editorconfig" />
+	</ItemGroup>
+
 </Project>

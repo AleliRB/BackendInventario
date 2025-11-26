@@ -1,4 +1,5 @@
-﻿using Factory.Back.Entidades;
+﻿using Factory.Back.DTOs;
+using Factory.Back.Entidades;
 using Factory.Back.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -10,9 +11,9 @@ namespace Factory.Back.Controllers
     [Authorize]
     public class TiposEmpleadoController : ControllerBase
     {
-        private readonly IGenericRepository<TipoEmpleado> _tipoEmpleadoRepository;
+        private readonly ITiposEmpleadoRepository _tipoEmpleadoRepository;
 
-        public TiposEmpleadoController(IGenericRepository<TipoEmpleado> tipoEmpleadoRepository)
+        public TiposEmpleadoController(ITiposEmpleadoRepository tipoEmpleadoRepository)
         {
             _tipoEmpleadoRepository = tipoEmpleadoRepository;
         }
@@ -23,7 +24,23 @@ namespace Factory.Back.Controllers
             try
             {
                 var tipos = await _tipoEmpleadoRepository.GetAllAsync();
-                return Ok(tipos);
+
+                // Mapear a DTO para evitar ciclos
+                var tiposDto = tipos.Select(t => new TipoEmpleadoConEmpleadosDto
+                {
+                    IdTipEmp = t.IdTipEmp,
+                    Nombre = t.Nombre,
+                    Empleados = t.Empleados?.Select(e => new EmpleadoSimpleDto
+                    {
+                        IdEmp = e.IdEmp,
+                        Nombre = e.Nombre,
+                        Apellido = e.Apellido,
+                        Dni = e.Dni,
+                        Email = e.Email
+                    }).ToList()
+                });
+
+                return Ok(tiposDto);
             }
             catch (Exception ex)
             {
@@ -40,7 +57,21 @@ namespace Factory.Back.Controllers
                 if (tipo == null)
                     return NotFound(new { message = "Tipo de empleado no encontrado" });
 
-                return Ok(tipo);
+                var tipoDto = new TipoEmpleadoConEmpleadosDto
+                {
+                    IdTipEmp = tipo.IdTipEmp,
+                    Nombre = tipo.Nombre,
+                    Empleados = tipo.Empleados?.Select(e => new EmpleadoSimpleDto
+                    {
+                        IdEmp = e.IdEmp,
+                        Nombre = e.Nombre,
+                        Apellido = e.Apellido,
+                        Dni = e.Dni,
+                        Email = e.Email
+                    }).ToList()
+                };
+
+                return Ok(tipoDto);
             }
             catch (Exception ex)
             {
@@ -54,7 +85,7 @@ namespace Factory.Back.Controllers
         {
             try
             {
-                var tipo = new TipoEmpleado
+                var tipo = new TiposEmpleado
                 {
                     Nombre = dto.Nombre
                 };
@@ -106,11 +137,5 @@ namespace Factory.Back.Controllers
                 return StatusCode(500, new { message = "Error al eliminar tipo de empleado", error = ex.Message });
             }
         }
-    }
-
-    // DTO simple para crear/actualizar
-    public class TipoEmpleadoDto
-    {
-        public string Nombre { get; set; } = string.Empty;
     }
 }

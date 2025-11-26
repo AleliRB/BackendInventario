@@ -2,7 +2,7 @@
 
 namespace Factory.Back.Entidades
 {
-    public class TipoEmpleado
+    public class TiposEmpleado
     {
         [Key]
         public int IdTipEmp { get; set; }

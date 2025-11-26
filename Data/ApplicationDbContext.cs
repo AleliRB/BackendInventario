@@ -11,7 +11,7 @@ namespace Factory.Back.Data
 
         }
         public DbSet<Productos> Productos { get; set; }
-        public DbSet<TipoEmpleado> TiposEmpleado { get; set; }
+        public DbSet<TiposEmpleado> TiposEmpleado { get; set; }
         public DbSet<Empleado> Empleados { get; set; }
         public DbSet<Usuario> Usuarios { get; set; }
         public DbSet<Proveedor> Proveedores { get; set; }
@@ -31,7 +31,7 @@ namespace Factory.Back.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
             // RELACIÓN 1:N entre TipoEmpleado y Empleado
-            modelBuilder.Entity<TipoEmpleado>()
+            modelBuilder.Entity<TiposEmpleado>()
                 .HasMany(t => t.Empleados)
                 .WithOne(e => e.TipoEmpleado)
                 .HasForeignKey(e => e.IdTipEmp)

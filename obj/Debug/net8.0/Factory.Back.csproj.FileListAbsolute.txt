@@ -116,3 +116,4 @@ C:\Users\Alejandra\source\repos\Factory.Back\Factory.Back\obj\Debug\net8.0\refin
 C:\Users\Alejandra\source\repos\Factory.Back\Factory.Back\obj\Debug\net8.0\Factory.Back.pdb
 C:\Users\Alejandra\source\repos\Factory.Back\Factory.Back\obj\Debug\net8.0\Factory.Back.genruntimeconfig.cache
 C:\Users\Alejandra\source\repos\Factory.Back\Factory.Back\obj\Debug\net8.0\ref\Factory.Back.dll
+C:\Users\Alejandra\source\repos\Factory.Back\Factory.Back\obj\Debug\net8.0\Factory.Back.sourcelink.json

@@ -1,9 +1,9 @@
 ﻿using Factory.Back.DTOs;
-
 using Factory.Back.Entidades;
 using Factory.Back.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+
 
 namespace Factory.Back.Controllers
 {
@@ -12,12 +12,12 @@ namespace Factory.Back.Controllers
     [Authorize]
     public class EmpleadosController : ControllerBase
     {
-        private readonly IGenericRepository<Empleado> _empleadoRepository;
-        private readonly IGenericRepository<TipoEmpleado> _tipoEmpleadoRepository;
+        private readonly IEmpleadoRepository _empleadoRepository;
+        private readonly IGenericRepository<TiposEmpleado> _tipoEmpleadoRepository; 
 
         public EmpleadosController(
-            IGenericRepository<Empleado> empleadoRepository,
-            IGenericRepository<TipoEmpleado> tipoEmpleadoRepository)
+            IEmpleadoRepository empleadoRepository, 
+            IGenericRepository<TiposEmpleado> tipoEmpleadoRepository) 
         {
             _empleadoRepository = empleadoRepository;
             _tipoEmpleadoRepository = tipoEmpleadoRepository;

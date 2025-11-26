@@ -22,7 +22,7 @@ namespace Factory.Back.Entidades
         // FK hacia TipoEmpleado
         public int IdTipEmp { get; set; }
         [ForeignKey("IdTipEmp")]
-        public TipoEmpleado? TipoEmpleado { get; set; }
+        public TiposEmpleado? TipoEmpleado { get; set; }
 
         // Relación: Un empleado tiene un usuario
         public Usuario? Usuario { get; set; }
